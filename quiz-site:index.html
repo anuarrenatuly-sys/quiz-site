@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operating Systems Quiz</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.question {
+    margin-bottom: 25px;
+    padding: 15px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.question.correct {
+    border-color: green;
+    background: #f1fff1;
+}
+
+.question.wrong {
+    border-color: red;
+    background: #fff1f1;
+}
+
+label {
+    display: block;
+    margin: 8px 0;
+}
+
+button {
+    padding: 14px 22px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 25px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.correct-answer {
+    margin-top: 10px;
+    color: red;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Operating Systems Quiz</h1>
+
+<div id="quiz"></div>
+
+<button onclick="checkAnswers()">Submit</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const questions = [{"question": "What are the main types of Open Source Software (OSS) licenses? Select all answers that apply.", "options": ["Free of charge", "Restrictive", "Permissive"], "correct": ["Restrictive", "Permissive"]}, {"question": "Linux began:", "options": ["When UNIX was first born about 1969", "When SCO ported Xenis to the Intel 8036 processor in 1983", "In 1991 with an Internet post by a student in Finland"], "correct": ["In 1991 with an Internet post by a student in Finland"]}, {"question": "Which method best describes the way Android is developed?", "options": ["Benevolent Dictatorship", "Company-Led"], "correct": ["Company-Led"]}, {"question": "From a business perspective, use of OSS (Select all answers that apply):", "options": ["Lengthens time to market, but is worth it because of improved product", "Makes marketing easier as some ingredients are already well-known and trusted", "Enables use of ingredients from other sources and speeds development"], "correct": ["Makes marketing easier as some ingredients are already well-known and trusted", "Enables use of ingredients from other sources and speeds development"]}, {"question": "OSS is (Select all answers that apply):", "options": ["Causes security problems because developers come from different organizations and companies and do not understand each other's code", "Insecure, as bad actors can easily see the code and hack it", "Secure or insecure depending on the quality and priorities of the project maintainers, but at least users can judge this by open discussion and code inspection", "Can be more secure because many developers can easily see the code, look for problems, and mitigate problems when they are discovered"], "correct": ["Secure or insecure depending on the quality and priorities of the project maintainers, but at least users can judge this by open discussion and code inspection", "Can be more secure because many developers can easily see the code, look for problems, and mitigate problems when they are discovered"]}, {"question": "For school systems at any level, use of OSS (Select all answers that apply):", "options": ["Should be avoided, as students become confused by choices", "May cause problems with vendor lock-in", "Can lower costs by letting low-cost or free software be used", "Can lower costs by letting older hardware be used"], "correct": ["Can lower costs by letting low-cost or free software be used", "Can lower costs by letting older hardware be used"]}, {"question": "The git version control system arose from needs of which project:", "options": ["GNU", "Python", "C++", "The Linux Kernel"], "correct": ["The Linux Kernel"]}, {"question": "Which of the following are projects emanating not from the Free Software Foundation?", "options": ["glibc", "gcc", "gdb", "Apache"], "correct": ["Apache"]}, {"question": "Which of the following are widespread fully OSS Projects (Select all that apply):", "options": ["Facebook", "Google", "Adobe Photoshop", "None of the above"], "correct": ["None of the above"]}, {"question": "Which of the following document preparation systems are OSS projects:", "options": ["WordStar", "Notepad", "Microsoft Word", "TeX, LaTeX and related versions"], "correct": ["TeX, LaTeX and related versions"]}, {"question": "When first getting involved in an OSS project, you should (Select all answers that apply):", "options": ["Consider what it is you would like to work on, either because it is needed by you, or it just interests you", "Start by helping test and report results"], "correct": ["Consider what it is you would like to work on, either because it is needed by you, or it just interests you", "Start by helping test and report results"]}, {"question": "When working on an OSS project, the best strategy is to:", "options": ["Save up changes until you can submit multiple changes in one large patch, rather than bother maintainers often", "Submit changes one at a time in a sequential manner, even if the full change will not do much until the entire patch series is incorporated"], "correct": ["Submit changes one at a time in a sequential manner, even if the full change will not do much until the entire patch series is incorporated"]}, {"question": "What is the correct order of the Continuous Integration process stages?", "options": ["Deployment, Delivery and Integration", "Delivery, Integration and Deployment", "Integration, Delivery and Deployment"], "correct": ["Integration, Delivery and Deployment"]}, {"question": "Which statement is true?", "options": ["You do not need Continuous Integration if you use a revision control system such as Git", "You do not need a revision control system such as Git if you use Continuous Integration methods", "Use of Continuous Integration and revision control methods are independent, but are usually employed together"], "correct": ["Use of Continuous Integration and revision control methods are independent, but are usually employed together"]}, {"question": "The Linux Kernel Continuous Integration Project was initiated by:", "options": ["The Linux Foundation", "FIFA", "The Apache Software Foundation", "Linaro"], "correct": ["Linaro"]}, {"question": "There are many tooling suites used for Continuous Integration. The most widely used one is:", "options": ["Eclipse", "Emacs", "Bamboo", "Jenkins"], "correct": ["Jenkins"]}, {"question": "What are some considerations that go into OSS license selection (Select all answers that apply)?", "options": ["How the code will be used (i.e. good or evil)", "How much you want to charge for buying software based on the project", "Policy on patents", "Should all modifications be public (restrictive vs permissive)"], "correct": ["Policy on patents", "Should all modifications be public (restrictive vs permissive)"]}, {"question": "Which of the following is a \"copyleft\" license?", "options": ["BSD", "GPL"], "correct": ["GPL"]}, {"question": "FUD stands for:", "options": ["Elmer Fud(d)", "Free Unsupported Development", "Failure, Unbelievable and Damaged", "Fitbit, USB and Dirty", "Fear, Uncertainty and Doubt"], "correct": ["Fear, Uncertainty and Doubt"]}, {"question": "Select the true statement:", "options": ["If you include OSS components in your project, you must release the full source for all components", "OSS and Closed Source Software can co-exist in a product, but careful analysis should be done to make sure proper boundaries are respected and enforced"], "correct": ["OSS and Closed Source Software can co-exist in a product, but careful analysis should be done to make sure proper boundaries are respected and enforced"]}, {"question": "Select the true statement:", "options": ["Use of OSS increases legal costs as compared to closed source, as all code must be audited carefully", "Use of OSS has no predetermined effect on legal costs. It can lower them, since proper license enforcement can be built-in early, or it can raise them by having more people pick at the code if attribution has been sloppy"], "correct": ["Use of OSS has no predetermined effect on legal costs. It can lower them, since proper license enforcement can be built-in early, or it can raise them by having more people pick at the code if attribution has been sloppy"]}, {"question": "The abbreviation BDFL stands for:", "options": ["Better Delivery From Licensing", "Big Data For Linux", "Bad Drama From Litterers", "Benevolent Dictator For Life"], "correct": ["Benevolent Dictator For Life"]}, {"question": "Which statement is true?", "options": ["A project can start without a clear idea of what license to follow, and it can adopt it later, as needed", "A project should have a clear license to begin with. It may possibly make a change later if it really needs to, but that is often non-trivial if there are quite a few contributors"], "correct": ["A project should have a clear license to begin with. It may possibly make a change later if it really needs to, but that is often non-trivial if there are quite a few contributors"]}, {"question": "Most open source projects fail in the sense that they stagnate and fade away. Is this bad?", "options": ["It is bad. It is a waste of time and effort that could be better spent.", "It is not bad. Many seeds are planted and only some bloom, and it is difficult to predict which ones. It is always good to encourage a lot of new ideas and methods, and let them compete until the winners emerge."], "correct": ["It is not bad. Many seeds are planted and only some bloom, and it is difficult to predict which ones. It is always good to encourage a lot of new ideas and methods, and let them compete until the winners emerge."]}, {"question": "The majority of OSS projects carry out their discussions in English. Therefore (Select all answers that apply):", "options": ["Misunderstandings will only occur between native and non-native English speakers", "Language misunderstandings are unlikely to occur", "It is fine to often use unexplained idioms and cultural references", "One should always speak as clearly as possible, and while not being dull, think about the audience and what they will be familiar with"], "correct": ["One should always speak as clearly as possible, and while not being dull, think about the audience and what they will be familiar with"]}, {"question": "Select the correct statement. GitHub:", "options": ["Is maintained by the GNU project (its name starts with \"g\" is the clue)", "Is maintained by The Linux Foundation", "Is a private company acquired by Microsoft in 2018"], "correct": ["Is a private company acquired by Microsoft in 2018"]}, {"question": "When using a GitHub public repository:", "options": ["Anyone on the internet can download the data as well as upload information and make modifications", "Anyone on the Internet can download the data, but only authorized collaborators can upload information and modifications"], "correct": ["Anyone on the Internet can download the data, but only authorized collaborators can upload information and modifications"]}, {"question": "To use Git, you:", "options": ["Must be using Linux", "Be on any operating system and version that has Git installed, and almost all do"], "correct": ["Be on any operating system and version that has Git installed, and almost all do"]}, {"question": "To use GitHub and the other sites that provide repository hosting:", "options": ["You must work from a command line", "You must work from a graphical interface", "You can work from either a graphical interface or a command line"], "correct": ["You can work from either a graphical interface or a command line"]}, {"question": "In order to install and use Linux:", "options": ["You have to post a public notice that you intend to honor the proper licenses", "You must pay a fee to The Linux Foundation to obtain a license", "You are required to notify Linus Torvalds, so he can decide if the use is appropriate", "You need a computer or an account in a cloud environment such as AWS, Azure or Google Cloud"], "correct": ["You need a computer or an account in a cloud environment such as AWS, Azure or Google Cloud"]}, {"question": "Which of the following are members of the Debian distribution family?", "options": ["Gentoo", "Fedora", "Parrot", "Ubuntu"], "correct": ["Ubuntu"]}, {"question": "Which of the following are Enterprise Linux Distributions (Select all answers that apply)?", "options": ["Solaris", "BSD", "RHEL", "SUSE"], "correct": ["RHEL", "SUSE"]}, {"question": "Select all true answers:", "options": ["Linux is one of the many varieties of the UNIX operating system", "Linux is a product of the Free Software Foundation GNU project", "The development of Linux is determined by The Linux Foundation", "The term Linux really applies only to the core kernel, not the entire operating system", "Linux borrowed heavily from basic UNIX features, but is not actually an implementation of the UNIX operating system"], "correct": ["The term Linux really applies only to the core kernel, not the entire operating system", "Linux borrowed heavily from basic UNIX features, but is not actually an implementation of the UNIX operating system"]}, {"question": "Which of the following are layers of the graphical system interface? Select all answers that apply.", "options": ["Network Manager", "Display Manager", "Window Manager", "Desktop Manager"], "correct": ["Display Manager", "Window Manager", "Desktop Manager"]}, {"question": "Which of the following are Desktop Managers? Select all answers that apply.", "options": ["Wayland", "X Window System", "KDE", "XFCE", "GNOME"], "correct": ["KDE", "XFCE", "GNOME"]}, {"question": "Which chapter in man contains information about standard user commands?", "options": ["3", "7", "2", "1"], "correct": ["1"]}, {"question": "Which commands get a list of all man pages named \"file\" (Select all answers that apply)?", "options": ["$ man -k file", "$ man -k", "$ apropos file", "$ whatis file"], "correct": ["$ whatis file"]}, {"question": "Which of the following are command line not help utilities?", "options": ["info", "man", "help", "explain"], "correct": ["explain"]}, {"question": "To get a short help message about a command such as ls, listing options and arguments, type:", "options": ["help ls", "ls/?", "ls --help"], "correct": ["ls --help"]}, {"question": "Which of the following statements is true?", "options": ["Once you have begun a file in emacs, you cannot edit it in vi without running a conversion program first to strip out embedded information in the file", "You can go back and forth between editors as much as you would like without a conversion process"], "correct": ["You can go back and forth between editors as much as you would like without a conversion process"]}, {"question": "Which statement is true?", "options": ["emacs involves switching between command and insert mode by hitting the Escape key", "nano involves switching between command and insert mode by hitting the Escape key", "edt involves switching between command and insert mode by hitting the Escape key", "vi involves switching between command and insert mode by hitting the Escape key"], "correct": ["vi involves switching between command and insert mode by hitting the Escape key"]}, {"question": "Which pair of editors has partisan advocates who tend to wage war over which is better than the other?", "options": ["gedit and emacs", "pico and nano", "vi and emacs"], "correct": ["vi and emacs"]}, {"question": "Which editor can always be found installed by default on virtually any Linux system?", "options": ["WordStar", "kwrite", "libreoffice", "emacs", "Vi"], "correct": ["Vi"]}, {"question": "Which of the following commands would add newbin, a directory in your home directory, to the PATH (Select all answers that apply)?", "options": ["PATH=$HOME/$newbin:$PATH", "$PATH=$PATH:$HOME/newbin", "PATH=$PATH:$HOME/newbin", "PATH=$HOME/newbin:$PATH"], "correct": ["PATH=$PATH:$HOME/newbin", "PATH=$HOME/newbin:$PATH"]}, {"question": "To make an environment variable (VAR) effective for only one command (foobar), you should do:", "options": ["export VAR=value ./foobar", "VAR=value ; ./foobar", "VAR=value && ./foobar", "VAR=value ./foobar"], "correct": ["VAR=value ./foobar"]}, {"question": "Which commands will get both the normal and error outputs of prog into a file? Select all answers that apply.", "options": ["foo >> file", "foo 2>&1 file", "foo >& file", "foo > file 2>&1"], "correct": ["foo >& file", "foo > file 2>&1"]}, {"question": "Which of the following pseudo-directories are empty when the system is not running (Select all answers that apply)?", "options": ["/boot", "/sys", "/proc", "/dev"], "correct": ["/sys", "/proc", "/dev"]}, {"question": "Which of the following statements describes the best practice?", "options": ["The current directory should be appended to the path", "The current directory should be prepended to the path", "The current directory should not be placed in the path"], "correct": ["The current directory should not be placed in the path"]}, {"question": "If file does not exist, which command will produce an error?", "options": ["ln -s file file2", "ln file file2"], "correct": ["ln file file2"]}, {"question": "Which command will list the partition information on the first hard disk and then exit?", "options": ["fdisk /dev/sda", "fdisk -l hd1", "fdisk -l /dev/sda"], "correct": ["fdisk -l /dev/sda"]}, {"question": "Which directory trees usually have frequently changing data, and would not be desirable on a partition that is more static? Select all answers that apply.", "options": ["/usr", "/bin", "/home", "/var", "/tmp"], "correct": ["/home", "/var", "/tmp"]}, {"question": "What is the proper order of system initialization stages on most x86-based systems?", "options": ["init (PID 1) -> BIOS -> GRUB", "GRUB -> BIOS -> init (PID 1)", "BIOS -> GRUB -> init (PID 1)"], "correct": ["BIOS -> GRUB -> init (PID 1)"]}, {"question": "Which files need to be in the /boot directory for the system to boot up (select all that apply)?", "options": ["config", "System.map", "vmlinuz", "Initramfs"], "correct": ["vmlinuz", "Initramfs"]}, {"question": "Select the order in which the following system initialization methods were introduced:", "options": ["SysVinit -> systemd -> Upstart", "systemd -> SysVinit -> Upstart", "SysVinit -> Upstart -> systemd"], "correct": ["SysVinit -> Upstart -> systemd"]}, {"question": "A rather complete picture of memory usage can be obtain by viewing the following pseudofile:", "options": ["/proc/cpuinfo", "/proc/memory", "/sys/meminfo", "/proc/meminfo"], "correct": ["/proc/meminfo"]}, {"question": "The OOM Killer:", "options": ["Suspends the system until more memory becomes available", "Tries to keep the system running by killing processes which are using more memory than can be supplied"], "correct": ["Tries to keep the system running by killing processes which are using more memory than can be supplied"]}, {"question": "Which networking configuration interface is newer and has extended capabilities?", "options": ["ifconfig", "ip"], "correct": ["ip"]}, {"question": "Which command will bring the network interface eth0 up and assign an address to it (select all answers that apply)?", "options": ["sudo ip addr ifconfig add 192.168.1.100 add default eth0", "sudo ifconfig up 192.168.1.200 eth0", "sudo ifconfig eth0 up 192.168.1.100", "sudo ip addr add 192.168.1.100 dev eth0"], "correct": ["sudo ifconfig eth0 up 192.168.1.100", "sudo ip addr add 192.168.1.100 dev eth0"]}, {"question": "What does MTU stand for?", "options": ["Many Transport Uploads", "Multiple Target Unleashing", "Maximum Transfer Unit (usually 1500 bytes by default) for Ethernet packets"], "correct": ["Maximum Transfer Unit (usually 1500 bytes by default) for Ethernet packets"]}, {"question": "Which of the following utilities can be used to monitor process and system load activity? (We encourage you to try all of them as this is the best way to learn)", "options": ["df", "free", "uptime", "top", "ps"], "correct": ["uptime", "top", "ps"]}, {"question": "Your system seems memory-starved and is slowing down. Which utilities would give you information about your memory usage?", "options": ["netstat", "pstree", "pmap", "free", "vmstat"], "correct": ["pmap", "free", "vmstat"]}, {"question": "Which statement is true?", "options": ["It is easier to monitor system activity using graphical interface tools, as they vary little from one Linux distribution to the next.", "It is easier to monitor system activity using command line tools, since they vary little from one Linux distribution to the next."], "correct": ["It is easier to monitor system activity using command line tools, since they vary little from one Linux distribution to the next."]}, {"question": "Which are high level graphical system monitoring tools?", "options": ["Network Manager", "wireshark", "gnome-system-monitor", "ksysguard"], "correct": ["gnome-system-monitor", "ksysguard"]}, {"question": "Which statements are true?", "options": ["It is possible to unload a kernel module being used by another module if you use the -f option to either rmmod or modprobe -r", "It is possible to unload a kernel module being used by an application if you use the -f option to either rmmod or modprobe -r", "It is impossible to unload a kernel module being used by an application.", "It is impossible to unload a kernel module being used by another module"], "correct": ["It is impossible to unload a kernel module being used by an application.", "It is impossible to unload a kernel module being used by another module"]}, {"question": "Which command will list all files under the current directory with a .cfg extension, and then delete them?", "options": ["find . -exec rm {} ';' -name \"*.cfg\"", "find -exec rm {} ';' -name \"*.cfg\" .", "find -name \"*.cfg\" . -exec rm {} ';'", "find . -name \"*.cfg\" -exec rm {} ';'"], "correct": ["find . -name \"*.cfg\" -exec rm {} ';'"]}, {"question": "Which command will list all files and directories on the system with cfg in their name?", "options": ["find cfg", "locate", "locate cfg -exec ls -l {} ';'", "ls -l $(locate cfg)"], "correct": ["ls -l $(locate cfg)"]}, {"question": "Which command will find all files and directories in the system whose name ends with cfg?", "options": ["locate -r \"^cfg\"", "locate cfg$", "locate cfg", "locate -r \"cfg$\""], "correct": ["locate -r \"cfg$\""]}, {"question": "Which commands can change all occurrences within a file of the string boris to natasha (Select all answers that apply)?", "options": ["sed -e s/boris:natasha/g file", "sed -e s\\boris\\natasha\\g file", "sed -e s:boris:natasha:g file", "sed -e s/boris/natasha/g file"], "correct": ["sed -e s:boris:natasha:g file", "sed -e s/boris/natasha/g file"]}, {"question": "Which command will print out all lines beginning with \"X\" in all files in the current directory?", "options": ["grep $X *", "grep \"X$\" *", "grep \"^X\" *"], "correct": ["grep \"^X\" *"]}, {"question": "Which command is used to combine three files into a fourth file?", "options": ["cp file1 file2 file3 > file4", "cat file1 > file2 > file3 | file4", "cat file1 > file2 > file3 > file4", "cat file1 file2 file3 > file4"], "correct": ["cat file1 file2 file3 > file4"]}, {"question": "Which of the following commands can be used to view the last 15 lines of a file (Select all answers that apply)?", "options": ["tail=15 some_file", "tail +15 some_file", "tail -n15 some_file", "tail -15 some_file"], "correct": ["tail -n15 some_file", "tail -15 some_file"]}, {"question": "Which of the following commands will replace all instances of the word \"dog\" with \"pig\" in the file named some_file and send the output to stdout (Select all answers that apply)?", "options": ["sed -e s/dog/pig/ some_file", "cat some_file | sed -e s/dog/pig/g", "sed -e s:dog:pig:g some_file", "sed -e s/dog/pig/g some_file"], "correct": ["cat some_file | sed -e s/dog/pig/g", "sed -e s:dog:pig:g some_file", "sed -e s/dog/pig/g some_file"]}, {"question": "Which commands can be used to print the lines that contain the numbers 0–5 in a file (Select all answers that apply)?", "options": ["grep {0-5} filename", "grep [-e0 -e1 -e2 -e3 -e4 -e5] filename", "grep [0,1,2,3,4,5] filename", "grep [0-5] filename"], "correct": ["grep [0,1,2,3,4,5] filename", "grep [0-5] filename"]}, {"question": "Which command is used to extract columns from a file to work on them later?", "options": ["wc", "tr", "tee", "cut"], "correct": ["cut"]}, {"question": "Which of the following commands are equivalent (Select all answers that apply)?", "options": ["if test -f file.c ; then cat file.c ; fi", "if [ -f file.c ] ; then cat file.c ; fi", "if [[ -f file.c ]] ; then cat file.c ; fi", "[[ -f file.c ]] && cat file.c"], "correct": ["if test -f file.c ; then cat file.c ; fi", "if [ -f file.c ] ; then cat file.c ; fi", "if [[ -f file.c ]] ; then cat file.c ; fi", "[[ -f file.c ]] && cat file.c"]}, {"question": "Which commands will list all files under the current directory ending in \"~\" (Select all answers that apply)?Note: Output lists may differ in format.", "options": ["find . -name \"*~\" -exec ls -l {} ';'", "ls -l $(find . -name \"*~\")", "find . -name \"*~\" | xargs ls -l", "find . -name \"*~\" -ls"], "correct": ["find . -name \"*~\" -exec ls -l {} ';'", "ls -l $(find . -name \"*~\")", "find . -name \"*~\" | xargs ls -l", "find . -name \"*~\" -ls"]}, {"question": "Functions (subprograms) are useful in bash scripts because (Select all answers that apply):", "options": ["It is better not to have to call another script to get things done", "They eliminate the need to retype the same set of commands more than once", "They make things easier to read and comprehend"], "correct": ["It is better not to have to call another script to get things done", "They eliminate the need to retype the same set of commands more than once", "They make things easier to read and comprehend"]}, {"question": "How would you get the value of a variable named VAR into a script?", "options": ["ask VAR", "accept VAR", "input VAR", "read VAR"], "correct": ["read VAR"]}, {"question": "Select the correct statement:", "options": ["A bash function can be placed anywhere in a script, before or after it is used", "A bash function must be placed before it is used in a script"], "correct": ["A bash function must be placed before it is used in a script"]}, {"question": "Revision control systems are:", "options": ["Only useful when there are multiple developers involved", "Useful even with a sole developer working on a project"], "correct": ["Useful even with a sole developer working on a project"]}, {"question": "Git was originally a creation of:", "options": ["The NSA and NASA", "The GNU project", "GitHub", "Linus Torvalds"], "correct": ["Linus Torvalds"]}, {"question": "Which statement is true?", "options": ["Git automatically solves problems with conflicting contributions to a project.", "With Git, conflicting contributions must be resolved by a human being."], "correct": ["With Git, conflicting contributions must be resolved by a human being."]}, {"question": "Which of the following commands will provide documentation on how to create a new branch with git (Select all answers that apply)?", "options": ["help git-branch", "git help branch", "man git-branch", "git branch --help"], "correct": ["git help branch", "man git-branch", "git branch --help"]}, {"question": "Which of the following are Revision Control Systems? Select all answers that apply.", "options": ["Emacs", "Apache", "Subversion", "CVS", "Git"], "correct": ["Subversion", "CVS", "Git"]}, {"question": "Which statement is true?", "options": ["When using git for distributed development, all contributors need to be using the same operating system and version", "It is always better to install the latest git version directly from source", "There are no native versions of git for use on Windows, so you can only use a web-based version on the Internet", "Virtually all Linux distributions have a new enough version of git in their normal binary packaging systems you can use for all day-to-day work. You only need the latest version if you are developing git itself"], "correct": ["Virtually all Linux distributions have a new enough version of git in their normal binary packaging systems you can use for all day-to-day work. You only need the latest version if you are developing git itself"]}, {"question": "Which statement is true?", "options": ["If you use a command line interface to git, you can only use repositories created that way", "If you use a graphical interface to git, you can only use repositories created that way", "It is irrelevant how a repository is created or updated, you can use either a command line or graphical interface to git"], "correct": ["It is irrelevant how a repository is created or updated, you can use either a command line or graphical interface to git"]}, {"question": "Any project which has code developed using git:", "options": ["Must agree on a code of conduct for all developers", "Must make the source freely available to the public under an approved open source license", "Has complete control over who can see the source and under what licensing terms"], "correct": ["Has complete control over who can see the source and under what licensing terms"]}, {"question": "Which statement is true?", "options": ["Repository hosting sites such as GitHub or GitLab must be implemented using only open source code", "Repository hosting sites such as GitHub or GitLab need not be implemented using only open source code"], "correct": ["Repository hosting sites such as GitHub or GitLab need not be implemented using only open source code"]}, {"question": "Which revision control system requires a user to lock a file when it is checked out, so that other developers cannot work on it easily at the same time?", "options": ["CVS", "git", "Subversion", "RCS"], "correct": ["RCS"]}, {"question": "Which revision control systems have a central repository which may be on a network server (Select all answers that apply):", "options": ["RCS", "git", "Subversion", "CVS"], "correct": ["Subversion", "CVS"]}, {"question": "When using git:", "options": ["Conflicts between different developers become impossible", "Artificial intelligence and automated testing servers determine which of conflicting change sets should be used", "Everyone is equal, there is no overall responsible figure", "Conflicts between different developers require manual examination and fixing by a maintainer"], "correct": ["Conflicts between different developers require manual examination and fixing by a maintainer"]}, {"question": "Select the true statement:", "options": ["It is impossible to convert Git repositories for use by Subversion and CVS", "It is possible to convert Git repositories for use by Subversion and CVS"], "correct": ["It is possible to convert Git repositories for use by Subversion and CVS"]}, {"question": "Select the true statement:", "options": ["It is impossible to import (convert) CVS and Subversion repositories into Git", "It is possible to import (convert) CVS and Subversion repositories into Git"], "correct": ["It is possible to import (convert) CVS and Subversion repositories into Git"]}, {"question": "How can you get a brief list of all git subcommands?", "options": ["man git-help", "git"], "correct": ["git"]}, {"question": "Which command initializes a new Git repository:", "options": ["git new", "git log", "git init"], "correct": ["git init"]}, {"question": "How would you store in the repository the user's name and email address?", "options": ["git set user.name \"myname\" ; git set user.email \"me@linux", "git setinfo user.name \"myname\" ; git setinfo user.email \"me@linux", "git config user.name \"myname\"; git config user.email \"me@linux\""], "correct": ["git config user.name \"myname\"; git config user.email \"me@linux\""]}, {"question": "Which command places new files in the repository?", "options": ["git log", "git commit", "git add"], "correct": ["git add"]}, {"question": "Which command puts changes in the repository?", "options": ["git log", "git add", "git commit"], "correct": ["git commit"]}, {"question": "In git, the fundamental content-full object that is stored, is called a:", "options": ["directory", "file", "deposit", "blob"], "correct": ["blob"]}];
+
+const quizDiv = document.getElementById("quiz");
+
+questions.forEach((q, index) => {
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "question";
+    wrapper.id = "question-" + index;
+
+    const title = document.createElement("p");
+    title.innerHTML = `<b>${index + 1}. ${q.question}</b>`;
+
+    wrapper.appendChild(title);
+
+    const multiple = q.correct.length > 1;
+
+    q.options.forEach(option => {
+
+        const label = document.createElement("label");
+
+        const input = document.createElement("input");
+
+        input.type = multiple ? "checkbox" : "radio";
+        input.name = "q" + index;
+        input.value = option;
+
+        label.appendChild(input);
+        label.append(" " + option);
+
+        wrapper.appendChild(label);
+
+    });
+
+    quizDiv.appendChild(wrapper);
+
+});
+
+function checkAnswers() {
+
+    let score = 0;
+
+    questions.forEach((q, index) => {
+
+        const block = document.getElementById("question-" + index);
+
+        block.classList.remove("correct");
+        block.classList.remove("wrong");
+
+        const oldAnswer = block.querySelector(".correct-answer");
+
+        if(oldAnswer){
+            oldAnswer.remove();
+        }
+
+        const selected = Array.from(
+            document.querySelectorAll(`input[name="q${index}"]:checked`)
+        ).map(el => el.value).sort();
+
+        const correct = [...q.correct].sort();
+
+        if(JSON.stringify(selected) === JSON.stringify(correct)){
+            score++;
+            block.classList.add("correct");
+        }
+        else {
+            block.classList.add("wrong");
+
+            const answer = document.createElement("div");
+
+            answer.className = "correct-answer";
+
+            answer.innerHTML =
+                "Correct answer: " + q.correct.join(", ");
+
+            block.appendChild(answer);
+        }
+
+    });
+
+    document.getElementById("result").innerHTML =
+        "✅ Result: " + score + " / " + questions.length;
+
+}
+
+</script>
+
+</body>
+</html>
